@@ -91,7 +91,7 @@ describe('Sudoku Logic Module', () => {
 
         it('should return false if the board contains rule violations', () => {
             const invalidBoard = [...partialBoard];
-            invalidBoard[2] = 5; // Causes a row collision with index 0
+            invalidBoard[2] = 5;
             expect(isBoardValid(invalidBoard)).toBe(false);
         });
     });
@@ -99,29 +99,32 @@ describe('Sudoku Logic Module', () => {
     describe('solveBoard', () => {
         it('should return the identical board if it is already completely solved', () => {
             const solvedBoard = solveBoard([...partialBoard]);
-            const result = solveBoard([...solvedBoard]); // Run it again on the solved board
+            const result = solveBoard([...solvedBoard]);
             expect(result).toEqual(solvedBoard);
         });
 
         it('should successfully solve a valid, solvable board', () => {
             const result = solveBoard([...partialBoard]);
             expect(result).not.toBeNull();
-            expect(result).not.toContain(0); // No empty spaces left
-            expect(isBoardValid(result)).toBe(true); // The solution must be valid
+            expect(result).not.toContain(0);
+            expect(isBoardValid(result)).toBe(true);
         });
 
         it('should return null for an unsolvable board', () => {
-            const unsolvableBoard = [...emptyBoard];
-            unsolvableBoard[0] = 1;
-            unsolvableBoard[1] = 2;
-            unsolvableBoard[2] = 3;
-            unsolvableBoard[9] = 4;
-            unsolvableBoard[10] = 5;
+            const unsolvableBoard = Array(81).fill(0);
+            
+            unsolvableBoard[2] = 3;  
+            unsolvableBoard[9] = 4;  
+            unsolvableBoard[10] = 5; 
             unsolvableBoard[11] = 6;
             unsolvableBoard[18] = 7;
             unsolvableBoard[19] = 8;
-            unsolvableBoard[20] = 9; 
-            unsolvableBoard[12] = 1;
+            unsolvableBoard[20] = 9;
+
+            unsolvableBoard[27] = 2;
+            unsolvableBoard[55] = 2;
+            
+            expect(isBoardValid(unsolvableBoard)).toBe(true);
             
             const result = solveBoard(unsolvableBoard);
             expect(result).toBeNull();
